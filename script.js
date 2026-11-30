@@ -33,7 +33,7 @@ const projectsData = [
             "아치와 내부 매스 사이의 완충 공간(발코니·테라스)을 활용한 개방형 상업 동선",
             "Revit BIM 모델링과 SketchUp 시각화를 결합해 층별 모듈과 외피 디테일 정교화"
         ],
-        panelImage: "images/panel2.jpg",
+        panelImage: "images/panel3.jpg",
         fallbackImage: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80",
         modelFile: "models/project2.glb",
         modelDesc: "층층마다 반복되는 아치형 외피의 입체적 깊이감과 입면 비례를 3D로 확인할 수 있습니다."
@@ -52,7 +52,7 @@ const projectsData = [
             "위로 부드럽게 말려 올라간 처마 하부로 도시 보행 흐름을 자연스럽게 유입",
             "저층부 열린 공공 마당과 상층부 전시·문화 공간의 입체적 동선 연계"
         ],
-        panelImage: "images/panel3.jpg",
+        panelImage: "images/panel2.jpg",
         fallbackImage: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
         modelFile: "models/project3.glb",
         modelDesc: "정제된 직육면체 매스 하단이 J자 곡선 처마로 열리는 입체 조형을 3D로 검토할 수 있습니다."
