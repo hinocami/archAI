@@ -4,21 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>건축학과 박희진 | Architectural Portfolio</title>
-    <!-- Google Fonts: Plus Jakarta Sans, Space Grotesk & Noto Sans KR -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <!-- Three.js CDN & GLTFLoader for Interactive 3D Massing Viewer -->
+    <!-- Three.js CDN & GLTFLoader -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 </head>
 <body>
-    <!-- Subtle Architectural Grid Line Effect -->
     <div class="blueprint-grid"></div>
 
-    <!-- Navigation Header -->
+    <!-- Header -->
     <header class="header">
         <div class="logo">
             <span class="logo-bold">박희진</span><span class="logo-light"> HEEJIN PARK</span>
@@ -27,7 +25,7 @@
         <nav class="nav">
             <a href="#about">About</a>
             <a href="#projects">Projects</a>
-            <a href="#viewer-section">3D Study</a>
+            <a href="#viewer-section">3D Models</a>
             <a href="#design-rationale">Design Rationale</a>
             <a href="#contact" class="btn-nav">Contact</a>
         </nav>
@@ -47,9 +45,9 @@
                     비정형 매스부터 아치 외피, J자 처마의 열림까지 사람과 빛이 유연하게 머무는 건축을 설계합니다.
                 </p>
                 <div class="hero-actions">
-                    <a href="#projects" class="btn-primary">작품 판넬 둘러보기</a>
-                    <a href="#design-rationale" class="btn-secondary">
-                        <span class="sparkle">✦</span> 관점별 30초 핵심 브리핑
+                    <a href="#projects" class="btn-primary">작품 판넬 & 해설 보기</a>
+                    <a href="#viewer-section" class="btn-secondary">
+                        <span class="sparkle">✦</span> 3D 모델링 직접 탐색하기
                     </a>
                 </div>
             </div>
@@ -74,7 +72,7 @@
             <div class="section-header">
                 <div>
                     <h2 class="section-title">Selected Works</h2>
-                    <p class="section-sub">1–2학년 건축설계 스튜디오 대표작 및 전체 판넬 아카이브</p>
+                    <p class="section-sub">카드를 클릭하면 각 작품의 상세 설계 내용과 전체 판넬을 확인할 수 있습니다</p>
                 </div>
                 <div class="filter-group">
                     <button class="filter-btn active" data-filter="all">All (03)</button>
@@ -84,14 +82,13 @@
                 </div>
             </div>
 
-            <!-- Project Cards Grid -->
             <div class="projects-grid">
                 <!-- Project 1: Pearlism -->
                 <article class="project-card" data-category="residential" onclick="openProjectModal(1)">
                     <div class="project-thumb">
                         <img src="images/panel1.jpg" onerror="this.src='https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1000&q=80'" alt="Pearlism 주택설계 판넬" loading="lazy">
                         <div class="project-overlay">
-                            <span>전체 판넬 & 설계 해설 보기 ↗</span>
+                            <span>상세 설계 내용 & 판넬 보기 ↗</span>
                         </div>
                     </div>
                     <div class="project-info">
@@ -109,7 +106,7 @@
                     <div class="project-thumb">
                         <img src="images/panel2.jpg" onerror="this.src='https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1000&q=80'" alt="Arc & Ark 근린상업시설 판넬" loading="lazy">
                         <div class="project-overlay">
-                            <span>전체 판넬 & 설계 해설 보기 ↗</span>
+                            <span>상세 설계 내용 & 판넬 보기 ↗</span>
                         </div>
                     </div>
                     <div class="project-info">
@@ -127,7 +124,7 @@
                     <div class="project-thumb">
                         <img src="images/panel3.jpg" onerror="this.src='https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80'" alt="혜류재 복합문화시설 판넬" loading="lazy">
                         <div class="project-overlay">
-                            <span>전체 판넬 & 설계 해설 보기 ↗</span>
+                            <span>상세 설계 내용 & 판넬 보기 ↗</span>
                         </div>
                     </div>
                     <div class="project-info">
@@ -145,58 +142,48 @@
         <!-- 3D Massing & Design Inspection Section -->
         <section class="viewer-section" id="viewer-section">
             <div class="section-header center">
-                <span class="badge-mono">3D Interactive Spatial Study</span>
-                <h2 class="section-title">Interactive 3D Architectural Mass & Curve Study</h2>
-                <p class="section-sub">부재와 영역을 클릭하거나 모드를 전환하여 곡면 외피와 매스의 조형 원리를 3D로 검토할 수 있습니다.</p>
+                <span class="badge-mono">Interactive 3D Architectural Models</span>
+                <h2 class="section-title">3D Massing & Curvilinear Form Viewer</h2>
+                <p class="section-sub">작품별 버튼을 클릭해 각 프로젝트의 3D 모델을 전환하고, 마우스로 회전·확대하며 입체 형태를 검토할 수 있습니다.</p>
             </div>
 
             <div class="viewer-container">
                 <div id="three-canvas-wrap"></div>
                 <div class="viewer-controls">
                     <div>
-                        <p class="control-title">SPATIAL VIEW & MODEL</p>
+                        <p class="control-title">SELECT PROJECT 3D MODEL</p>
+                        <div class="control-panel">
+                            <button class="v-btn model-select-btn active" onclick="switchProjectModel(1, this)">01. Pearlism (비정형 곡선 주택)</button>
+                            <button class="v-btn model-select-btn" onclick="switchProjectModel(2, this)">02. Arc & Ark (다층 아치 근린상업)</button>
+                            <button class="v-btn model-select-btn" onclick="switchProjectModel(3, this)">03. 혜류재 (J자 처마 복합문화시설)</button>
+                        </div>
+
+                        <p class="control-title" style="margin-top: 1.2rem;">VIEW CONTROLS & UPLOAD</p>
                         <div class="control-panel">
                             <button class="v-btn" id="btn-mode-wire">Wireframe / Clay 모드 전환</button>
                             <button class="v-btn" id="btn-mode-rotate">Auto Rotate ON</button>
-                            <button class="v-btn" id="btn-mode-reset">Reset View</button>
-                            <!-- GLTF/GLB Upload -->
+                            <button class="v-btn" id="btn-mode-reset">Reset Camera View</button>
                             <label class="v-btn upload-btn" style="cursor: pointer; display: flex; align-items: center; justify-content: space-between;">
-                                <span>📁 내 3D 모델 업로드 (.glb/.gltf)</span>
+                                <span>📁 내 컴퓨터 .glb/.gltf 바로 띄우기</span>
                                 <input type="file" id="gltf-file-input" accept=".glb,.gltf" style="display: none;" onchange="handleModelUpload(event)">
                             </label>
-                            <div class="model-guide-notice">
-                                <span class="guide-badge">💡 3D 모델 연동 안내</span>
-                                <p>• SketchUp/Revit 모델을 <strong>.glb (5~25MB 이하)</strong>로 내보내 업로드하거나 <code>models/building.glb</code>에 저장하세요.</p>
-                            </div>
-                        </div>
-
-                        <p class="control-title" style="margin-top: 1.3rem;">EXPLORE CURVE ELEMENTS</p>
-                        <div class="control-panel">
-                            <button class="v-btn part-btn" onclick="highlightPart('podium')">01. J자 곡선 처마부 (J-Curve Eave)</button>
-                            <button class="v-btn part-btn" onclick="highlightPart('tower')">02. 상부 절제 매스 (Upper Volume)</button>
-                            <button class="v-btn part-btn" onclick="highlightPart('atrium')">03. 유기적 채광 코어 (Fluid Void)</button>
-                            <button class="v-btn part-btn" onclick="highlightPart('roof')">04. 연속 아치 외피 (Arch Envelope)</button>
                         </div>
                     </div>
 
                     <div class="mass-annotation-box" id="mass-annotation">
-                        <span class="anno-tag">FORM STUDY</span>
-                        <h4 id="anno-title">곡선과 매스의 조화 (Curvilinear Harmony)</h4>
-                        <p id="anno-desc">직선의 단정함과 유려한 곡선의 역동성이 대비·조화되며, 사람들의 동선과 시선을 자연스럽게 건물 내부로 이끄는 공간 구성입니다.</p>
+                        <span class="anno-tag" id="anno-tag">PROJECT 01 · 3D MODEL</span>
+                        <h4 id="anno-title">Pearlism : 비정형 곡면 매스</h4>
+                        <p id="anno-desc">직선 없이 자연 진주 결정처럼 흐르는 유기적 외피와 내부 공간의 연속성을 3D 입체로 확인할 수 있습니다.</p>
                     </div>
 
                     <div class="viewer-specs">
                         <div class="spec-item">
-                            <span>DESIGN KEYWORD</span>
-                            <strong>Organic & Arch Curve</strong>
+                            <span>AUTO-LOAD PATH</span>
+                            <strong id="spec-file-path">models/project1.glb</strong>
                         </div>
                         <div class="spec-item">
-                            <span>MODELING</span>
-                            <strong>SketchUp · Revit</strong>
-                        </div>
-                        <div class="spec-item">
-                            <span>DRAFTING</span>
-                            <strong>AutoCAD 2D/3D</strong>
+                            <span>TOOLS USED</span>
+                            <strong id="spec-tools">AutoCAD · SketchUp</strong>
                         </div>
                     </div>
                 </div>
@@ -213,18 +200,15 @@
                         <p class="rationale-sub">곡선 조형, 가로 입면, 공간의 개방성, 그리고 CAD·BIM 설계 프로세스를 관점별로 요약했습니다.</p>
                     </div>
                     <div class="rationale-tabs">
-                        <button class="r-tab active" onclick="switchBriefing('concept')">◐ 비정형 곡선 미학 (Pearlism)</button>
-                        <button class="r-tab" onclick="switchBriefing('urban')">◠ 아치 리듬과 가로 (Arc & Ark)</button>
-                        <button class="r-tab" onclick="switchBriefing('structure')">◡ J자 처마의 열림 (혜류재)</button>
-                        <button class="r-tab" onclick="switchBriefing('computational')">⚙ 설계 툴 & 프로세스</button>
+                        <button class="r-tab active" onclick="switchBriefing('concept', this)">◐ 비정형 곡선 미학 (Pearlism)</button>
+                        <button class="r-tab" onclick="switchBriefing('urban', this)">◠ 아치 리듬과 가로 (Arc & Ark)</button>
+                        <button class="r-tab" onclick="switchBriefing('structure', this)">◡ J자 처마의 열림 (혜류재)</button>
+                        <button class="r-tab" onclick="switchBriefing('computational', this)">⚙ 설계 툴 & 프로세스</button>
                     </div>
                 </div>
 
-                <div class="briefing-display" id="briefing-display">
-                    <!-- Populated dynamically via script.js -->
-                </div>
+                <div class="briefing-display" id="briefing-display"></div>
 
-                <!-- Design Toolchain Proof -->
                 <div class="computational-workflow">
                     <h4 class="workflow-title">건축 설계 디지털 툴체인 (Design & Modeling Workflow)</h4>
                     <div class="workflow-grid">
@@ -249,13 +233,11 @@
         </section>
     </main>
 
-    <!-- Project Detail Modal (Full Panel Viewer) -->
+    <!-- Project Detail Modal (Full Details + Panel Viewer) -->
     <div class="modal-backdrop" id="project-modal" onclick="closeProjectModal(event)">
         <div class="modal-box">
             <button class="btn-close" onclick="closeProjectModal()" aria-label="닫기">×</button>
-            <div class="modal-content" id="modal-content-body">
-                <!-- Dynamically populated via script.js -->
-            </div>
+            <div class="modal-content" id="modal-content-body"></div>
         </div>
     </div>
 
@@ -270,6 +252,7 @@
             <div class="f-links">
                 <a href="#about">About</a>
                 <a href="#projects">Projects</a>
+                <a href="#viewer-section">3D Models</a>
                 <a href="#design-rationale">Design Rationale</a>
             </div>
         </div>
